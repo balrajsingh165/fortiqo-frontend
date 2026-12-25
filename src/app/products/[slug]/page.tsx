@@ -8,6 +8,7 @@ import { ExternalLink } from "@/components/ProductSection";
 import { Reveal } from "@/components/Reveal";
 import { StatusPill } from "@/components/StatusPill";
 import { getProduct, products } from "@/lib/products";
+import { breadcrumbLd, faqLd, jsonLd, PRODUCT_KEYWORDS, productUrl, SITE_NAME, softwareLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -19,9 +20,21 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   if (!product) {
     return {};
   }
+  const title = `${product.name}: ${product.tagline.replace(/\.$/, "")}`;
+  const description = `${product.name} (${product.category}) by Fortiqo. ${product.summary}`;
   return {
-    title: `${product.name}: ${product.tagline}`,
-    description: product.summary,
+    title,
+    description,
+    keywords: [...PRODUCT_KEYWORDS[product.slug], "Fortiqo"],
+    alternates: { canonical: `/products/${product.slug}` },
+    openGraph: {
+      type: "website",
+      url: productUrl(product.slug),
+      siteName: SITE_NAME,
+      title: `${title} · ${SITE_NAME}`,
+      description,
+    },
+    twitter: { card: "summary_large_image", title: `${title} · ${SITE_NAME}`, description },
   };
 }
 
@@ -36,6 +49,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd([softwareLd(product), breadcrumbLd(product), faqLd(product)]) }}
+      />
       <section className="relative overflow-hidden pb-20 pt-16">
         <div
           aria-hidden="true"

@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { StatusPill } from "@/components/StatusPill";
 import { ecosystem } from "@/lib/brand";
 import { products } from "@/lib/products";
+import { jsonLd, productListLd } from "@/lib/seo";
 
 const principles = [
   {
@@ -40,6 +41,7 @@ export default function Home() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(productListLd(products)) }} />
       <section className="relative overflow-hidden pb-24 pt-20 md:pt-28">
         <div aria-hidden="true" className="dot-grid hero-fade pointer-events-none absolute inset-0" />
         <div
