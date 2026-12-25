@@ -27,11 +27,16 @@ export type Product = {
   facts: { label: string; value: string }[];
   links: ProductLink[];
   domain?: string;
+  console: { command: string; output: string[] };
 };
 
 export const products: Product[] = [
   {
     slug: "keystone",
+    console: {
+      command: 'keystone sync && keystone check',
+      output: ['58 written, 0 unchanged, 0 deleted.', 'check passed · no drift from the rulebook'],
+    },
     name: "Keystone",
     status: "Released",
     version: "v0.3.0",
@@ -84,6 +89,10 @@ keystone check    # in CI: fail if anything drifted`,
   },
   {
     slug: "fasterrag",
+    console: {
+      command: 'fasterrag query "What is the notice period?"',
+      output: ['Either party may terminate with 30 days\' written notice. [1]', '[1] vendor-agreement.pdf'],
+    },
     name: "FasterRag",
     status: "Beta",
     version: "0.1.0b2",
@@ -135,6 +144,10 @@ fasterrag query "What does the vendor agreement say about termination?"`,
   },
   {
     slug: "sentinel",
+    console: {
+      command: 'sentinel publish manifest.json',
+      output: ['bundled · signed · pushed to the registry', 'verification queued: sast · supply-chain · sandbox · red-team'],
+    },
     name: "Sentinel",
     status: "In development",
     category: "Verified AI agent marketplace",
@@ -180,6 +193,10 @@ sentinel publish manifest.json     # bundle, push, start verification`,
   },
   {
     slug: "twinrun",
+    console: {
+      command: 'twinrun compare --copybook demo/ACCOUNT.cpy --key ACCT-ID',
+      output: ['legacy and target aligned by ACCT-ID', '5 differences, clustered by field and pattern'],
+    },
     name: "Twinrun",
     status: "Pre-release",
     category: "Migration verification",
@@ -231,6 +248,10 @@ twinrun compare --copybook demo/ACCOUNT.cpy \\
   },
   {
     slug: "chesterton",
+    console: {
+      command: 'chesterton why billing/invoice.py:130-150',
+      output: ['InvoiceService.apply_discount · Risk 74 HIGH', 'applied after tax for an EU VAT audit [PR #482] [FIN-219]'],
+    },
     name: "Chesterton",
     status: "In development",
     category: "Code history intelligence",

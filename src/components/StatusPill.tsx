@@ -10,7 +10,7 @@ const tone: Record<Status, string> = {
 export function StatusPill({ status, version }: { status: Status; version?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] ${tone[status]}`}
+      className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] ${tone[status]}`}
     >
       <span
         className={`h-1.5 w-1.5 rounded-full ${status === "Released" ? "bg-accent pulse-dot" : "bg-current opacity-70"}`}
