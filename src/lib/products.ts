@@ -1,3 +1,5 @@
+import type { MarkName } from "@/components/Logo";
+
 export type Status = "Released" | "Beta" | "Pre-release" | "In development";
 
 export type ProductLink = {
@@ -13,7 +15,7 @@ export type Example = {
 };
 
 export type Product = {
-  slug: string;
+  slug: Exclude<MarkName, "fortiqo">;
   name: string;
   status: Status;
   version?: string;
@@ -70,7 +72,11 @@ export const products: Product[] = [
     example: {
       title: "Adopt it in any repository",
       language: "bash",
-      code: `curl -fsSL https://github.com/balrajsingh165/Keystone/releases/latest/download/install.sh | sh
+      code: `# Windows (PowerShell)
+irm https://github.com/balrajsingh165/Keystone/releases/latest/download/install.ps1 | iex
+
+# macOS and Linux
+curl -fsSL https://github.com/balrajsingh165/Keystone/releases/latest/download/install.sh | sh
 
 keystone init     # detect the stack, create keystone.yaml
 keystone sync     # write AGENTS.md, tool files, skills and the CI gate

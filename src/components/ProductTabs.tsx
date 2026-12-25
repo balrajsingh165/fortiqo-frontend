@@ -8,7 +8,7 @@ export function ProductTabs({ tabs }: { tabs: { label: string; content: ReactNod
 
   return (
     <div className="flex h-full flex-col">
-      <div role="tablist" aria-label="Product details" className="flex gap-1 self-start rounded-full border border-line bg-black/30 p-1">
+      <div role="tablist" aria-label="Product details" className="flex gap-1 self-start rounded-full border border-line bg-sunk p-1">
         {tabs.map((tab, i) => (
           <button
             key={tab.label}
@@ -19,7 +19,7 @@ export function ProductTabs({ tabs }: { tabs: { label: string; content: ReactNod
             aria-controls={`${id}-panel-${i}`}
             onClick={() => setActive(i)}
             className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
-              active === i ? "bg-ink text-bg" : "text-ink-3 hover:text-ink"
+              active === i ? "bg-ink text-white shadow-sm" : "text-ink-2 hover:text-ink"
             }`}
           >
             {tab.label}

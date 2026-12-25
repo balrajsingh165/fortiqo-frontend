@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CodeBlock } from "@/components/CodeBlock";
+import { Mark } from "@/components/Logo";
 import { ProductArt } from "@/components/ProductArt";
 import { ExternalLink } from "@/components/ProductSection";
 import { Reveal } from "@/components/Reveal";
@@ -35,17 +36,18 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
   return (
     <>
-      <section className="tech-grid relative overflow-hidden pb-20 pt-40">
+      <section className="relative overflow-hidden pb-20 pt-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 h-[480px] w-[720px] rounded-full bg-[radial-gradient(ellipse,rgba(255,138,61,0.13),transparent_65%)] blur-2xl"
+          className="pointer-events-none absolute right-0 top-0 h-[480px] w-[720px] rounded-full bg-[radial-gradient(ellipse,rgba(242,96,12,0.12),transparent_65%)] blur-2xl"
         />
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
           <div>
-            <Link href="/#products" className="label transition-colors hover:text-accent">
+            <Link href="/#products" className="label transition-colors hover:text-accent-ink">
               ← All products
             </Link>
-            <p className="label mt-8">{product.category}</p>
+            <Mark name={product.slug} className="mt-8 h-16 w-16" />
+            <p className="label mt-6">{product.category}</p>
             <h1 className="mt-4 font-display text-[clamp(3rem,8vw,6rem)] font-extrabold leading-[0.95] tracking-[-0.035em]">
               {product.name}
             </h1>
@@ -60,7 +62,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               ))}
             </div>
           </div>
-          <div className="glass aspect-[10/7] rounded-3xl p-6">
+          <div className="card dot-grid aspect-[10/7] rounded-3xl p-6">
             <ProductArt slug={product.slug} />
           </div>
         </div>
@@ -68,7 +70,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <section className="mx-auto grid max-w-6xl gap-6 px-6 md:grid-cols-3">
         {product.facts.map((fact) => (
-          <Reveal key={fact.label} className="rounded-2xl border border-line bg-elevated p-6">
+          <Reveal key={fact.label} className="card rounded-2xl p-6">
             <p className="label">{fact.label}</p>
             <p className="mt-2 text-ink">{fact.value}</p>
           </Reveal>
@@ -85,7 +87,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <ol className="mt-4 space-y-6">
             {product.steps.map((step, i) => (
               <li key={step.title} className="grid grid-cols-[3rem_1fr] gap-4 border-t border-line pt-5">
-                <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm text-accent-ink">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <p className="font-display text-xl font-semibold">{step.title}</p>
                   <p className="mt-1 leading-relaxed text-ink-2">{step.body}</p>
@@ -119,14 +121,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section className="mx-auto mt-28 max-w-6xl px-6">
         <Link
           href={`/products/${next.slug}`}
-          className="group flex items-center justify-between gap-6 rounded-3xl border border-line bg-elevated p-8 transition-colors hover:border-accent-line md:p-12"
+          className="group flex items-center justify-between gap-6 card rounded-3xl p-8 transition-colors hover:border-ink md:p-12"
         >
           <span>
             <span className="label">Next product</span>
             <span className="mt-2 block font-display text-3xl font-bold tracking-tight md:text-4xl">{next.name}</span>
             <span className="mt-1 block text-ink-2">{next.tagline}</span>
           </span>
-          <span className="font-display text-4xl text-ink-3 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent">
+          <span className="font-display text-4xl text-ink-3 transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent-ink">
             →
           </span>
         </Link>

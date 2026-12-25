@@ -1,10 +1,10 @@
 import type { Status } from "@/lib/products";
 
 const tone: Record<Status, string> = {
-  Released: "border-accent-line bg-accent-soft text-accent",
-  Beta: "border-line-strong bg-white/[0.04] text-ink",
-  "Pre-release": "border-line-strong bg-white/[0.03] text-ink-2",
-  "In development": "border-line bg-transparent text-ink-3",
+  Released: "border-accent-line bg-accent-soft text-accent-ink",
+  Beta: "border-[#c7d7fe] bg-[#eef3ff] text-[#3347b0]",
+  "Pre-release": "border-[#c9e6d3] bg-[#ecf8f0] text-[#17794a]",
+  "In development": "border-line-strong bg-sunk text-ink-2",
 };
 
 export function StatusPill({ status, version }: { status: Status; version?: string }) {

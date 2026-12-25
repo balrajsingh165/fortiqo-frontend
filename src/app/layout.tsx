@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
+import { FortiqoBar } from "@/components/FortiqoBar";
 import { Nav } from "@/components/Nav";
 import "./globals.css";
 
@@ -20,6 +21,10 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
 });
+
+export const viewport: Viewport = {
+  themeColor: "#faf9f6",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://fortiqo.xyz"),
@@ -45,7 +50,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bricolage.variable} ${geist.variable} ${jetbrains.variable} antialiased`}
     >
-      <body className="grain min-h-screen flex flex-col">
+      <body className="flex min-h-screen flex-col">
+        <FortiqoBar />
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -1,5 +1,5 @@
-const ink = "rgba(236,234,230,0.55)";
-const faint = "rgba(236,234,230,0.18)";
+const ink = "rgba(21,19,15,0.62)";
+const faint = "rgba(21,19,15,0.2)";
 const accent = "var(--accent)";
 
 function Frame({ label, children }: { label: string; children: React.ReactNode }) {
@@ -32,7 +32,7 @@ function Keystone() {
         const y2 = 150 - 110 * Math.sin(a);
         return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={faint} strokeWidth="1.5" />;
       })}
-      <path d="M184 40h32l-6 30h-20z" stroke={accent} strokeWidth="2" fill="rgba(255,138,61,0.12)" />
+      <path d="M184 40h32l-6 30h-20z" stroke={accent} strokeWidth="2" fill="rgba(242,96,12,0.12)" />
       <line x1="200" y1="70" x2="200" y2="118" stroke={accent} strokeWidth="1.5" strokeDasharray="3 5" />
       {tools.map((tool, i) => {
         const x = 92 + i * 62;
@@ -61,7 +61,7 @@ function FasterRag() {
     <Frame label="Documents split into chunks, matched as vectors, and answered with citations">
       {[0, 1, 2].map((i) => (
         <g key={i}>
-          <rect x={40 + i * 10} y={60 + i * 12} width="78" height="100" rx="6" stroke={i === 2 ? ink : faint} strokeWidth="1.3" fill="#0b0c0e" />
+          <rect x={40 + i * 10} y={60 + i * 12} width="78" height="100" rx="6" stroke={i === 2 ? ink : faint} strokeWidth="1.3" fill="#ffffff" />
           {i === 2
             ? [0, 1, 2, 3, 4].map((l) => (
                 <line key={l} x1="72" y1={102 + l * 14} x2={l % 2 ? 122 : 130} y2={102 + l * 14} stroke={faint} strokeWidth="1.3" />
@@ -158,14 +158,14 @@ function Chesterton() {
     <Frame label="A fence with one post highlighted, linked to the commits, tickets and incidents that explain it">
       <path d="M50 96h300M50 130h300" stroke={faint} strokeWidth="1.5" />
       {[70, 120, 170, 220, 270, 320].map((x) => (
-        <path key={x} d={`M${x} 150V72l10-12 10 12v78`} stroke={x === 220 ? accent : ink} strokeWidth={x === 220 ? 2 : 1.4} fill={x === 220 ? "rgba(255,138,61,0.1)" : "none"} />
+        <path key={x} d={`M${x} 150V72l10-12 10 12v78`} stroke={x === 220 ? accent : ink} strokeWidth={x === 220 ? 2 : 1.4} fill={x === 220 ? "rgba(242,96,12,0.1)" : "none"} />
       ))}
       <path d="M230 150v40" stroke={accent} strokeWidth="1.3" strokeDasharray="3 4" />
       <path d="M50 206h300" stroke={ink} strokeWidth="1.3" />
       {events.map((event) => (
         <g key={event.label}>
           <path d={`M230 190 Q${(230 + event.x) / 2} 196 ${event.x} 206`} stroke={faint} strokeWidth="1" />
-          <circle cx={event.x} cy="206" r="5" stroke={accent} strokeWidth="1.5" fill="#0b0c0e" />
+          <circle cx={event.x} cy="206" r="5" stroke={accent} strokeWidth="1.5" fill="#ffffff" />
           <text x={event.x} y="230" textAnchor="middle" fill={ink} fontSize="9" fontFamily="var(--font-jetbrains)">
             {event.label}
           </text>
